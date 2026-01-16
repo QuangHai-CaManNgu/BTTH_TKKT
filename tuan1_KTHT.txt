@@ -1,0 +1,89 @@
+bài 1
+
+Dưới đây là 10 đặc tính kiến trúc (Architectural Characteristics) quan trọng cho hệ thống E-commerce mini:
+
+1. Availability (Tính khả dụng)
+Hệ thống phải hoạt động 24/7. Vì là thương mại điện tử, việc gián đoạn truy cập đồng nghĩa với việc mất doanh thu và khách hàng.
+
+Mục tiêu: Đạt mức 99.9% uptime.
+
+2. Scalability (Tính mở rộng)
+Khả năng xử lý khi lượng người dùng tăng lên (ví dụ: trong các đợt khuyến mãi). Hệ thống cần hỗ trợ tăng số lượng server hoặc tài nguyên.
+
+3. Elasticity (Tính co giãn)
+Khả năng tự động tăng/giảm tài nguyên theo thời gian thực dựa trên lưu lượng truy cập để tối ưu chi phí (ví dụ: tăng tài nguyên lúc 12h trưa và giảm vào ban đêm).
+
+4. Performance (Hiệu năng)
+Tốc độ phản hồi của trang web và API. Người dùng thường rời bỏ giỏ hàng nếu trang load quá 3 giây.
+
+Chỉ số: Latency thấp, thông lượng (throughput) cao.
+
+5. Security (Bảo mật)
+Bảo vệ thông tin cá nhân khách hàng và dữ liệu thanh toán. Đảm bảo các tiêu chuẩn như mã hóa dữ liệu (SSL/TLS) và ngăn chặn tấn công phổ biến (SQL Injection, XSS).
+
+6. Reliability (Tính tin cậy)
+Đảm bảo các giao dịch (đặt hàng, thanh toán) được thực hiện chính xác và không bị mất dữ liệu ngay cả khi có lỗi hệ thống xảy ra.
+
+7. Modifiability (Tính dễ thay đổi)
+Cấu trúc code và hạ tầng giúp lập trình viên dễ dàng thêm tính năng mới (ví dụ: thêm phương thức thanh toán mới) mà không làm ảnh hưởng đến các phần hiện có.
+
+8. Consistency (Tính nhất quán)
+Đảm bảo dữ liệu tồn kho (inventory) luôn chính xác. Tránh tình trạng khách đặt hàng thành công nhưng trong kho đã hết hàng.
+
+9. Deployability (Tính dễ triển khai)
+Khả năng đưa các bản cập nhật mới lên môi trường thực tế một cách nhanh chóng, an toàn và có thể rollback (hoàn tác) nếu gặp lỗi.
+
+10. Observability (Tính giám sát)
+Khả năng theo dõi sức khỏe hệ thống thông qua Logging, Metrics và Tracing để phát hiện sớm các vấn đề trước khi người dùng nhận ra.
+
+
+
+2... Sắp xếp ưu tiên đặc tính bằng kỹ thuật utility tree.
+
+
+Đặc tính (Root),Scenario (Kịch bản cụ thể),Ưu tiên (Business / Tech)
+Availability,"Hệ thống phải hoạt động 24/7, ngay cả khi cập nhật phiên bản mới.",(High / Medium)
+Security,Dữ liệu thanh toán và thông tin khách hàng phải được mã hóa tuyệt đối.,(High / High)
+Consistency,Số lượng tồn kho phải cập nhật ngay lập tức khi thanh toán thành công.,(High / High)
+Performance,Thời gian phản hồi trang sản phẩm phải dưới 500ms khi có 100 users cùng lúc.,(Medium / Medium)
+Elasticity,Hệ thống tự tăng tài nguyên khi có chương trình sale chớp nhoáng (Flash Sale).,(Medium / High)
+Modifiability,Có thể tích hợp thêm cổng thanh toán mới trong vòng 1 tuần phát triển.,(Low / Medium)
+Observability,Phát hiện và cảnh báo lỗi thanh toán qua Telegram trong vòng 1 phút.,(Low / Low)
+
+
+3...Viết 5 quyết định kiến trúc có trade-off (ví dụ: SQL vs NoSQL, sync vs async).
+
+. Database: Relational (PostgreSQL) vs. NoSQL (MongoDB)
+Quyết định: Chọn Relational Database (SQL).
+
+Ưu điểm: Đảm bảo tính toàn vẹn dữ liệu (ACID), rất quan trọng cho giao dịch thanh toán và quản lý tồn kho.
+
+Đánh đổi: Khó mở rộng theo chiều ngang (Horizontal Scaling) hơn so với NoSQL và schema cứng nhắc, cần migration khi thay đổi cấu trúc dữ liệu.
+
+2. Communication: Synchronous (REST/gRPC) vs. Asynchronous (Message Queue)
+Quyết định: Dùng Asynchronous cho các tác vụ hậu cần (Gửi email, thông báo, cập nhật thống kê).
+
+Ưu điểm: Tăng hiệu năng (Performance) và tính phản hồi cho người dùng; giảm sự phụ thuộc trực tiếp giữa các service.
+
+Đánh đổi: Tăng độ phức tạp trong việc triển khai và giám sát; dữ liệu chỉ đạt mức nhất quán sau một khoảng thời gian (Eventual Consistency).
+
+3. Architecture Style: Monolith vs. Microservices
+Quyết định: Chọn Monolith (Modular Monolith) cho giai đoạn đầu.
+
+Ưu điểm: Dễ phát triển, triển khai nhanh, chi phí vận hành thấp và không gặp vấn đề về mạng giữa các service.
+
+Đánh đổi: Khó mở rộng riêng lẻ từng module và rủi ro một lỗi nhỏ có thể làm sập toàn bộ hệ thống (Single point of failure).
+
+4. Inventory Update: Pessimistic vs. Optimistic Locking
+Quyết định: Sử dụng Pessimistic Locking (Khóa dữ liệu khi đang xử lý).
+
+Ưu điểm: Tránh tuyệt đối tình trạng bán quá số lượng kho (Overselling) trong các đợt Flash Sale.
+
+Đánh đổi: Giảm hiệu năng hệ thống do các yêu cầu phải chờ đợi nhau (Queuing), có thể dẫn đến hiện tượng nghẽn cổ chai khi traffic cực cao.
+
+5. Deployment: Serverless vs. Containerized (Docker/K8s)
+Quyết định: Sử dụng Containerized (Docker).
+
+Ưu điểm: Kiểm soát hoàn toàn môi trường chạy, dễ dàng di chuyển giữa các nhà cung cấp cloud và tối ưu chi phí khi có lượng traffic ổn định.
+
+Đánh đổi: Tốn công sức cấu hình, quản lý hạ tầng và scaling hơn so với việc dùng Serverless (chỉ cần viết code).
