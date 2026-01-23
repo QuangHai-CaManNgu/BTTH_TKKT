@@ -1,0 +1,15 @@
+server:
+  port: 8088
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: course
+          uri: http://course-service:8081
+          predicates:
+            - Path=/courses/**
+        - id: auth
+          uri: http://auth-service:8080
+          predicates:
+            - Path=/auth/**
