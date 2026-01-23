@@ -1,0 +1,224 @@
+🎯 Chủ đề
+
+
+Modular Decomposition
+
+
+Domain Partitioning
+
+
+
+📌 Bài toán
+Thiết kế hệ thống Course Management cho phép:
+
+
+Quản lý khóa học
+
+
+Quản lý giảng viên
+
+
+Quản lý học viên
+
+
+Đăng ký khóa học
+
+
+Theo dõi tiến độ học tập
+
+
+
+1️⃣ Domain Decomposition (Phân rã theo Domain)
+
+🔹 Khái niệm
+
+
+Chia hệ thống theo nghiệp vụ (business domain)
+
+
+Mỗi module đại diện cho 1 miền nghiệp vụ độc lập
+
+
+
+📦 Các Domain chính
+DomainChức năngCourseQuản lý khóa họcStudentQuản lý học viênInstructorQuản lý giảng viênEnrollmentĐăng ký họcProgressTheo dõi tiến độ
+
+📐 Module Diagram — Domain Decomposition
+
+Course Management System
+│
+├── Course Module
+│   ├── Course CRUD
+│   ├── Course Content
+│
+├── Student Module
+│   ├── Student Profile
+│
+├── Instructor Module
+│   ├── Instructor Profile
+│
+├── Enrollment Module
+│   ├── Enroll / Unenroll
+│
+└── Progress Module
+    ├── Lesson Completion
+    ├── Course Progress
+
+
+✅ Đặc điểm
+
+
+Mỗi module đóng gói nghiệp vụ
+
+
+Module có thể:
+
+
+Phát triển độc lập
+
+
+Tách thành microservice
+
+
+
+
+Phù hợp với DDD & Microservices
+
+
+
+2️⃣ Technical Partitioning (Phân rã theo kỹ thuật)
+
+🔹 Khái niệm
+
+
+Chia hệ thống theo layer kỹ thuật
+
+
+Mỗi module đảm nhiệm 1 loại công việc kỹ thuật
+
+
+
+📦 Các Technical Layer
+LayerVai tròUIGiao diệnAPIControllerServiceBusiness LogicRepositoryTruy cập DBDatabaseLưu trữ dữ liệu
+
+📐 Module Diagram — Technical Partitioning
+
+Course Management System
+│
+├── UI Module
+│
+├── API Module
+│   ├── CourseController
+│   ├── StudentController
+│
+├── Service Module
+│   ├── CourseService
+│   ├── StudentService
+│
+├── Repository Module
+│   ├── CourseRepository
+│   ├── StudentRepository
+│
+└── Database
+
+
+✅ Đặc điểm
+
+
+Code dễ tổ chức
+
+
+Phù hợp với:
+
+
+Monolithic
+
+
+Team nhỏ
+
+
+Dự án đơn giản
+
+
+
+
+
+3️⃣ Vì sao hai cách cho kết quả khác nhau?
+Tiêu chíDomain DecompositionTechnical PartitioningCách chiaTheo nghiệp vụTheo kỹ thuậtMục tiêuBusiness-orientedCode-orientedĐộ độc lậpCaoThấpScaleDễ scaleKhó scalePhù hợpMicroservicesMonolithic
+👉 Nguyên nhân cốt lõi
+➡️ Hai cách nhìn khác góc độ:
+
+
+Domain: “Hệ thống làm gì?”
+
+
+Technical: “Hệ thống được xây thế nào?”
+
+
+
+4️⃣ Quyết định chọn kiến trúc mô-đun
+
+✅ Lựa chọn: Domain Decomposition
+
+🔥 Lý do chọn
+
+1️⃣ Phù hợp Component-Based Thinking
+
+
+Mỗi module = 1 component nghiệp vụ
+
+
+Đúng tinh thần “High cohesion – Low coupling”
+
+
+
+2️⃣ Dễ mở rộng & bảo trì
+
+
+Thêm domain mới không ảnh hưởng module khác
+
+
+Ví dụ: thêm Certificate Module
+
+
+
+3️⃣ Sẵn sàng cho Microservices
+
+
+Mỗi domain có thể deploy độc lập
+
+
+Scale riêng từng module
+
+
+
+4️⃣ Phù hợp hệ thống Course Management
+
+
+Nghiệp vụ rõ ràng
+
+
+User & business thay đổi liên tục
+
+
+
+❌ Vì sao không chọn Technical Partitioning?
+
+
+Các domain bị trộn logic
+
+
+Khi thay đổi nghiệp vụ → sửa nhiều module
+
+
+Khó scale theo từng chức năng
+
+
+
+5️⃣ Deliverable (Tóm tắt nộp bài)
+
+✅ Đã có
+✔ Module diagram theo Domain Decomposition
+✔ Module diagram theo Technical Partitioning
+✔ Giải thích sự khác nhau
+✔ Quyết định kiến trúc + lý do
