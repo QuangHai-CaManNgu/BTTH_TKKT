@@ -1,0 +1,340 @@
+BÀI TẬP 1
+
+Scalability (Khả năng mở rộng)
+
+ Scalability là gì?
+Scalability là khả năng mở rộng hệ thống khi số lượng người dùng / request tăng, mà không làm hệ thống sập hoặc chậm đi đáng kể.
+
+ Các cách Scalability
+
+ 1. Vertical Scaling (Scale Up)
+
+
+Tăng CPU, RAM, SSD cho server
+
+
+Ví dụ: từ 4GB RAM → 16GB RAM
+
+
+Ưu điểm
+
+
+Dễ làm
+
+
+Không cần thay đổi code nhiều
+
+
+Nhược điểm
+
+
+Có giới hạn phần cứng
+
+
+Rủi ro single point of failure
+
+
+
+ 2. Horizontal Scaling (Scale Out)
+
+
+Thêm nhiều server
+
+
+Dùng Load Balancer phân request
+
+
+Ưu điểm
+
+
+Mở rộng gần như không giới hạn
+
+
+Phù hợp hệ thống lớn
+
+
+Nhược điểm
+
+
+Phức tạp hơn
+
+
+Phải xử lý session, cache, data consistency
+
+
+
+ 3. Database Scaling
+
+
+Read Replica (1 master – nhiều slave)
+
+
+Sharding (chia dữ liệu theo userId, region…)
+
+
+
+ Công nghệ phục vụ Scalability
+
+
+Load Balancer: Nginx, HAProxy, AWS ALB
+
+
+Container: Docker
+
+
+Orchestration: Kubernetes
+
+
+Microservices Architecture
+
+
+Cloud Auto Scaling: AWS ASG, GCP, Azure
+
+
+
+ Minh hoạ
+
+Client
+   ↓
+Load Balancer
+ ↓      ↓      ↓
+Service A  Service A  Service A
+
+
+ Performance (Hiệu năng)
+
+ Performance là gì?
+Performance là tốc độ xử lý request, độ trễ (latency), và khả năng chịu tải.
+
+ Các cách tăng Performance
+
+ 1. Cache
+
+
+Cache data hay dùng
+
+
+Giảm truy vấn DB
+
+
+Công nghệ
+
+
+Redis
+
+
+Memcached
+
+
+CDN (Cloudflare)
+
+
+
+ 2. Message Queue (MQ)
+
+
+Xử lý bất đồng bộ
+
+
+Không block request
+
+
+Công nghệ
+
+
+RabbitMQ
+
+
+Kafka
+
+
+AWS SQS
+
+
+
+ 3. Tối ưu Database
+
+
+Index đúng
+
+
+Tránh query N+1
+
+
+Connection Pooling
+
+
+
+ 4. Tối ưu Code
+
+
+Giảm vòng lặp
+
+
+Không gọi API dư thừa
+
+
+Async / Non-blocking I/O
+
+
+
+ Ví dụ thực tế
+
+
+Trước tối ưu: 1 request = 170ms
+
+
+Sau khi:
+
+
+Cache Redis
+
+
+Tối ưu query
+
+
+Async xử lý
+1 request = ~7ms
+
+
+
+
+
+ Security (Bảo mật)
+
+ Security là gì?
+Bảo vệ hệ thống khỏi:
+
+
+Hacker
+
+
+Mất dữ liệu
+
+
+Truy cập trái phép
+
+
+
+ Các vấn đề Security thường gặp
+
+
+SQL Injection
+
+
+XSS
+
+
+CSRF
+
+
+Brute Force
+
+
+Lộ API key
+
+
+
+ Giải pháp Security
+
+ 1. Authentication & Authorization
+
+
+JWT
+
+
+OAuth2
+
+
+Role-based Access Control (RBAC)
+
+
+
+ 2. Network Security
+
+
+HTTPS (SSL/TLS)
+
+
+Firewall
+
+
+Rate Limiting
+
+
+
+ 3. Data Security
+
+
+Hash mật khẩu (BCrypt)
+
+
+Encrypt data
+
+
+Không log thông tin nhạy cảm
+
+
+
+ 4. API Security
+
+
+API Gateway
+
+
+Validate input
+
+
+Limit request
+
+
+
+ Công nghệ dùng cho Security
+
+
+Spring Security
+
+
+OAuth2 / JWT
+
+
+Nginx
+
+
+WAF
+
+
+Vault / Secret Manager
+
+
+
+ Bài toán nhỏ (Ví dụ tổng hợp)
+Bài toán
+Hệ thống bán hàng online:
+
+
+10.000 user truy cập cùng lúc
+
+
+Order tăng đột biến
+
+
+Giải pháp
+
+
+Scale service bằng Kubernetes
+
+
+Redis cache sản phẩm
+
+
+MQ xử lý đơn hàng
+
+
+JWT bảo mật API
+
+
+Load Balancer phân tải
+
+
+>Hệ thống không sập – xử lý nhanh – an toàn
